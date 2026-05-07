@@ -1,21 +1,22 @@
 from pydantic import BaseModel
 from uuid import UUID
-from typing import Optional
 from datetime import datetime
 
 class ProjectCreate(BaseModel):
     title: str
-    description: Optional[str] = None
+    type: str = "毕业论文"
+    description: str | None = None
 
 class ProjectUpdate(BaseModel):
-    title: Optional[str] = None
-    description: Optional[str] = None
+    title: str | None = None
+    type: str | None = None
+    description: str | None = None
 
 class ProjectResponse(BaseModel):
     id: UUID
-    user_id: UUID
     title: str
-    description: Optional[str]
+    type: str
+    description: str | None
     created_at: datetime
     updated_at: datetime
 

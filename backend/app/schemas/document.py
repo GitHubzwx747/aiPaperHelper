@@ -1,21 +1,22 @@
 from pydantic import BaseModel
 from uuid import UUID
-from typing import Optional
 from datetime import datetime
 
 class DocumentCreate(BaseModel):
     title: str
-    content: Optional[str] = None
+    content: str | None = None
 
 class DocumentUpdate(BaseModel):
-    title: Optional[str] = None
-    content: Optional[str] = None
+    title: str | None = None
+    content: str | None = None
+    outline_data: dict | None = None
 
 class DocumentResponse(BaseModel):
     id: UUID
     project_id: UUID
     title: str
-    content: Optional[str]
+    content: str | None
+    outline_data: dict | None
     created_at: datetime
     updated_at: datetime
 
