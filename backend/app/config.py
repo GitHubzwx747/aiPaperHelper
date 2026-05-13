@@ -13,6 +13,7 @@ class Settings(BaseSettings):
     # AI Providers
     OPENAI_API_KEY: str = ""
     ANTHROPIC_API_KEY: str = ""
+    MIMO_API_KEY: str = ""
     DEFAULT_AI_MODEL: str = "gpt-4"
 
     class Config:

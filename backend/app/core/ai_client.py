@@ -9,6 +9,7 @@ class AIClient:
     def __init__(self):
         self.openai_key = settings.OPENAI_API_KEY
         self.anthropic_key = settings.ANTHROPIC_API_KEY
+        self.mimo_key = settings.MIMO_API_KEY
 
     async def chat_openai(
         self,
@@ -76,5 +77,31 @@ class AIClient:
             )
             response.raise_for_status()
             return response.json()["content"][0]["text"]
+
+    async def chat_mimo(
+        self,
+        messages: list[dict],
+        model: str = "mimo-v2.5-pro",
+        temperature: float = 0.7
+    ) -> str:
+        if not self.mimo_key:
+            raise ValueError("MiMo API key not configured")
+
+        async with httpx.AsyncClient() as client:
+            response = await client.post(
+                "https://api.mi-mo.ai/v1/chat/completions",
+                headers={
+                    "Authorization": f"Bearer {self.mimo_key}",
+                    "Content-Type": "application/json"
+                },
+                json={
+                    "model": model,
+                    "messages": messages,
+                    "temperature": temperature
+                },
+                timeout=60.0
+            )
+            response.raise_for_status()
+            return response.json()["choices"][0]["message"]["content"]
 
 ai_client = AIClient()
